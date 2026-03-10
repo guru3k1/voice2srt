@@ -1,0 +1,46 @@
+/* Wrapper para el fade — NO usa mask-image (evita conflicto con el canvas de WaveSurfer) */
+.wrapper {
+  position: relative;
+}
+
+/* Fade superior */
+.wrapper::before,
+.wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wrapper::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+}
+
+.wrapper::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+
+/* Ventana visible: muestra ~6 segmentos */
+.window {
+  height: 420px;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.window::-webkit-scrollbar {
+  display: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Padding suficiente para que el primer y último segmento puedan centrarse */
+  padding: 180px 0;
+}

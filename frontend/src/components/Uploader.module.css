@@ -1,0 +1,131 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 60px auto 0;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin-top: -12px;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  color: var(--text-muted);
+}
+
+.dropzone:hover, .dragging {
+  border-color: var(--accent);
+  background: rgba(108, 99, 255, 0.05);
+}
+
+.hasFile {
+  border-color: var(--accent);
+  background: rgba(108, 99, 255, 0.08);
+}
+
+.dropIcon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.hint {
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.6;
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text);
+}
+
+.fileIcon { font-size: 24px; }
+.fileName { font-weight: 600; }
+.fileSize { color: var(--text-muted); font-size: 12px; }
+
+.options {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.modeGroup {
+  display: flex;
+  gap: 6px;
+}
+
+.modeBtn {
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  flex: 1;
+}
+
+.modeActive {
+  background: var(--accent);
+  color: #fff;
+  flex: 1;
+}
+
+.bothNote {
+  background: rgba(255, 165, 0, 0.1);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  border-radius: var(--radius);
+  color: #ffa657;
+  font-size: 12px;
+  padding: 10px 14px;
+}
+
+.submitBtn {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px;
+  font-size: 15px;
+  width: 100%;
+  border-radius: var(--radius);
+}

@@ -1,0 +1,18 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+aiofiles==23.2.1
+
+# Transcripción + diarización
+# Instalamos desde GitHub (versión de PyPI está yanked)
+# av>=13 requerido para compatibilidad con ffmpeg 8.x (Homebrew)
+av>=13.0.0
+git+https://github.com/m-bain/whisperX.git
+
+# PyTorch — instalarlo según hardware antes de las dependencias de ML
+# Para CUDA:   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# Para MPS/CPU: pip install torch torchvision torchaudio
+
+# Utilidades
+python-dotenv==1.0.1
+pydantic==2.7.1

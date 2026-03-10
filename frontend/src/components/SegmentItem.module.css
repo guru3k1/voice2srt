@@ -1,0 +1,124 @@
+.item {
+  display: flex;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--speaker-color);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  transition: background 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: color-mix(in srgb, var(--speaker-color) 5%, var(--surface));
+}
+
+.item.active {
+  background: color-mix(in srgb, var(--speaker-color) 8%, var(--surface));
+  border-color: var(--speaker-color);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 36px;
+  padding-top: 2px;
+}
+
+.speakerDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--speaker-color);
+  flex-shrink: 0;
+}
+
+.speakerLabel {
+  font-size: 10px;
+  color: var(--speaker-color);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.time {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.editBtn {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+}
+
+.editBtn:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.text.activeText {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Formulario de edición */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timeRow input {
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cancelBtn {
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.saveBtn {
+  background: var(--accent);
+  color: #fff;
+}
