@@ -60,12 +60,6 @@
   border-color: var(--text-muted);
 }
 
-.saveBtn {
-  background: var(--surface2);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
 .exportBtn {
   background: var(--accent);
   color: #fff;

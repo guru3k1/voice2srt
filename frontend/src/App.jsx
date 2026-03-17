@@ -105,19 +105,16 @@ export default function App() {
     );
   };
 
-  const handleSave = async () => {
+  const handleSegmentClick = (startTime) => {
+    playerRef.current?.seekTo(startTime);
+  };
+
+  const handleExport = async () => {
     const { data: current } = await axios.get(`${API}/segments/${jobId}?mode=${langMode}`);
     await axios.put(`${API}/segments/${jobId}?mode=${langMode}`, {
       ...current,
       segments,
     });
-  };
-
-  const handleSegmentClick = (startTime) => {
-    playerRef.current?.seekTo(startTime);
-  };
-
-  const handleExport = () => {
     window.open(`${API}/export/${jobId}?mode=${langMode}`, "_blank");
   };
 
@@ -182,14 +179,9 @@ export default function App() {
               </div>
             )}
             {isDone && (
-              <>
-                <button className={styles.saveBtn} onClick={handleSave}>
-                  Guardar
-                </button>
-                <button className={styles.exportBtn} onClick={handleExport}>
-                  Exportar SRT
-                </button>
-              </>
+              <button className={styles.exportBtn} onClick={handleExport}>
+                Exportar SRT
+              </button>
             )}
           </div>
         )}
