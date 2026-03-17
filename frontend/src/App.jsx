@@ -83,8 +83,19 @@ export default function App() {
     setStatus({ stage: "queued", progress: "Enviando archivo..." });
     setSegments(null);
 
-    const { data } = await axios.post(`${API}/process`, form);
-    setJobId(data.job_id);
+    try {
+      const { data } = await axios.post(`${API}/process`, form);
+      setJobId(data.job_id);
+    } catch (e) {
+      setHasBoth(false);
+      setStatus(null);
+      const isNetworkError = !e.response;
+      throw new Error(
+        isNetworkError
+          ? "No se pudo conectar con el backend. Verificá que el servidor esté corriendo."
+          : `Error del servidor: ${e.response?.status} ${e.response?.statusText}`
+      );
+    }
   };
 
   const handleSegmentChange = (updatedSegment) => {
@@ -107,6 +118,17 @@ export default function App() {
 
   const handleExport = () => {
     window.open(`${API}/export/${jobId}?mode=${langMode}`, "_blank");
+  };
+
+  const handleReset = () => {
+    clearInterval(pollRef.current);
+    setJobId(null);
+    setStatus(null);
+    setSegments(null);
+    setLangMode("transcribe");
+    setHasBoth(false);
+    setCurrentTime(0);
+    setActiveSegmentId(null);
   };
 
   const handleRetry = async () => {
@@ -137,9 +159,12 @@ export default function App() {
     <div className={styles.layout}>
       <header className={styles.header}>
         <h1 className={styles.logo}>voice2srt</h1>
-        {isDone && (
+        {jobId && (
           <div className={styles.headerActions}>
-            {hasBoth && (
+            <button className={styles.resetBtn} onClick={handleReset}>
+              ← Nuevo archivo
+            </button>
+            {isDone && hasBoth && (
               <div className={styles.langToggle}>
                 <button
                   className={langMode === "transcribe" ? styles.active : ""}
@@ -155,12 +180,16 @@ export default function App() {
                 </button>
               </div>
             )}
-            <button className={styles.saveBtn} onClick={handleSave}>
-              Guardar
-            </button>
-            <button className={styles.exportBtn} onClick={handleExport}>
-              Exportar SRT
-            </button>
+            {isDone && (
+              <>
+                <button className={styles.saveBtn} onClick={handleSave}>
+                  Guardar
+                </button>
+                <button className={styles.exportBtn} onClick={handleExport}>
+                  Exportar SRT
+                </button>
+              </>
+            )}
           </div>
         )}
       </header>

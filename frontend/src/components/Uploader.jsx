@@ -22,6 +22,7 @@ export default function Uploader({ onUpload }) {
   const [language, setLanguage] = useState("");
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const inputRef = useRef(null);
 
   const handleFile = (f) => {
@@ -38,8 +39,11 @@ export default function Uploader({ onUpload }) {
   const handleSubmit = async () => {
     if (!file) return;
     setLoading(true);
+    setError(null);
     try {
       await onUpload({ file, mode, language: language || null });
+    } catch (e) {
+      setError(e.message);
     } finally {
       setLoading(false);
     }
@@ -123,6 +127,8 @@ export default function Uploader({ onUpload }) {
           el doble.
         </p>
       )}
+
+      {error && <p className={styles.errorMsg}>{error}</p>}
 
       <button
         className={styles.submitBtn}

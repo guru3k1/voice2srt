@@ -49,6 +49,17 @@
   color: #fff;
 }
 
+.resetBtn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.resetBtn:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
 .saveBtn {
   background: var(--surface2);
   color: var(--text);
