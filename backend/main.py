@@ -67,11 +67,12 @@ def update_status(job_id: str, stage: str, progress: str, error: str = None):
         json.dump(jobs[job_id], f)
 
 
-async def run_pipeline(job_id: str, audio_path: Path, mode: str, language: Optional[str]):
+async def run_pipeline(job_id: str, audio_path: Path, mode: str, language: Optional[str], diarize: bool = True):
     """
     Ejecuta el pipeline completo con checkpoints por etapa.
     Si un checkpoint existe, se salta esa etapa.
     mode: "transcribe" | "translate" | "both"
+    diarize: si False, se omite la etapa de diarización (útil para audio con un solo hablante)
     """
     modes_to_run = ["transcribe", "translate"] if mode == "both" else [mode]
 
@@ -95,21 +96,24 @@ async def run_pipeline(job_id: str, audio_path: Path, mode: str, language: Optio
                 with open(cp1, encoding="utf-8") as f:
                     result = json.load(f)
 
-            # ETAPA 2 — Diarización con pyannote
-            if not cp2.exists():
-                update_status(job_id, f"diarization{suffix}", "Diarizando hablantes con pyannote...")
-                diarization = await asyncio.get_event_loop().run_in_executor(
-                    None, run_diarization, str(audio_path)
-                )
-                with open(cp2, "w", encoding="utf-8") as f:
-                    json.dump(diarization, f, ensure_ascii=False, indent=2)
+            # ETAPA 2 — Diarización con pyannote (opcional)
+            if diarize:
+                if not cp2.exists():
+                    update_status(job_id, f"diarization{suffix}", "Diarizando hablantes con pyannote...")
+                    diarization = await asyncio.get_event_loop().run_in_executor(
+                        None, run_diarization, str(audio_path)
+                    )
+                    with open(cp2, "w", encoding="utf-8") as f:
+                        json.dump(diarization, f, ensure_ascii=False, indent=2)
+                else:
+                    with open(cp2, encoding="utf-8") as f:
+                        diarization = json.load(f)
             else:
-                with open(cp2, encoding="utf-8") as f:
-                    diarization = json.load(f)
+                diarization = []  # sin diarización → alineación asigna SPEAKER_00 a todo
 
             # ETAPA 3 — Alineación segmentos + hablantes
             if not cp3.exists():
-                update_status(job_id, f"alignment{suffix}", "Alineando segmentos con hablantes...")
+                update_status(job_id, f"alignment{suffix}", "Alineando segmentos...")
                 aligned = await asyncio.get_event_loop().run_in_executor(
                     None, run_alignment, result, diarization, str(audio_path), current_mode
                 )
@@ -141,6 +145,7 @@ async def process_audio(
     file: UploadFile = File(...),
     mode: str = Form("transcribe"),        # transcribe | translate | both
     language: Optional[str] = Form(None),  # código ISO, ej: "ko", "es". None = autodetect
+    diarize: bool = Form(True),            # False = omitir diarización (un solo hablante)
 ):
     job_id = str(uuid.uuid4())
     audio_path = job_dir(job_id) / file.filename
@@ -152,10 +157,10 @@ async def process_audio(
     # Guardar parámetros para poder reprocesar sin re-subir el archivo
     params_file = job_dir(job_id) / "params.json"
     with open(params_file, "w") as f:
-        json.dump({"mode": mode, "language": language}, f)
+        json.dump({"mode": mode, "language": language, "diarize": diarize}, f)
 
     update_status(job_id, "queued", "Job creado, esperando inicio...")
-    background_tasks.add_task(run_pipeline, job_id, audio_path, mode, language)
+    background_tasks.add_task(run_pipeline, job_id, audio_path, mode, language, diarize)
 
     return {"job_id": job_id}
 
@@ -182,7 +187,7 @@ async def reprocess(job_id: str, background_tasks: BackgroundTasks):
     update_status(job_id, "queued", "Reintentando pipeline...")
     background_tasks.add_task(
         run_pipeline, job_id, audio_files[0],
-        params["mode"], params.get("language")
+        params["mode"], params.get("language"), params.get("diarize", True)
     )
 
     return {"ok": True, "job_id": job_id}

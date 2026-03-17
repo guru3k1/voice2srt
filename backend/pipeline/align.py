@@ -13,8 +13,11 @@ from pathlib import Path
 def _find_speaker(seg_start: float, seg_end: float, diarization: list[dict]) -> str:
     """
     Asigna el hablante cuyo segmento de diarización tenga mayor solapamiento
-    con el segmento de texto dado.
+    con el segmento de texto dado. Si no hay diarización, retorna SPEAKER_00.
     """
+    if not diarization:
+        return "SPEAKER_00"
+
     best_speaker = "SPEAKER_UNKNOWN"
     best_overlap = 0.0
 

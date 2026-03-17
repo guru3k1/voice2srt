@@ -23,6 +23,7 @@ export default function Uploader({ onUpload }) {
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [diarize, setDiarize] = useState(true);
   const inputRef = useRef(null);
 
   const handleFile = (f) => {
@@ -41,7 +42,7 @@ export default function Uploader({ onUpload }) {
     setLoading(true);
     setError(null);
     try {
-      await onUpload({ file, mode, language: language || null });
+      await onUpload({ file, mode, language: language || null, diarize });
     } catch (e) {
       setError(e.message);
     } finally {
@@ -119,6 +120,21 @@ export default function Uploader({ onUpload }) {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className={styles.diarizeToggle}>
+        <button
+          type="button"
+          className={diarize ? styles.diarizeOn : styles.diarizeOff}
+          onClick={() => setDiarize((v) => !v)}
+        >
+          {diarize ? "✓ Identificar hablantes" : "✗ Sin identificación de hablantes"}
+        </button>
+        {!diarize && (
+          <p className={styles.diarizeHint}>
+            El audio se procesará como un solo hablante. Más rápido si no necesitás distinguir voces.
+          </p>
+        )}
       </div>
 
       {mode === "both" && (

@@ -73,11 +73,12 @@ export default function App() {
     }
   };
 
-  const handleUpload = async ({ file, mode, language }) => {
+  const handleUpload = async ({ file, mode, language, diarize }) => {
     const form = new FormData();
     form.append("file", file);
     form.append("mode", mode);
     if (language) form.append("language", language);
+    form.append("diarize", diarize);
 
     setHasBoth(mode === "both");
     setStatus({ stage: "queued", progress: "Enviando archivo..." });

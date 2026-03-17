@@ -112,6 +112,36 @@
   flex: 1;
 }
 
+.diarizeToggle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diarizeOn {
+  align-self: flex-start;
+  background: rgba(108, 99, 255, 0.12);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 13px;
+  padding: 7px 14px;
+}
+
+.diarizeOff {
+  align-self: flex-start;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  padding: 7px 14px;
+}
+
+.diarizeHint {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
 .bothNote {
   background: rgba(255, 165, 0, 0.1);
   border: 1px solid rgba(255, 165, 0, 0.3);
